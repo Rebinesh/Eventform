@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Event Handling</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            width: 400px;
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 5px;
+            background: #667eea;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #5a67d8;
+        }
+
+        .hover-box {
+            margin-top: 15px;
+            padding: 15px;
+            background: #764ba2;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 15px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        .message {
+            margin-top: 15px;
+            font-weight: bold;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Event Handling 😎</h1>
+
+        <!-- CLICK EVENT -->
+        <button onclick="showClick()">Click Me</button>
+
+        <!-- HOVER EVENT -->
+        <div class="hover-box" 
+             onmouseover="hoverOn()" 
+             onmouseout="hoverOff()">
+            Hover Over Me
+        </div>
+
+        <!-- KEYBOARD EVENT -->
+        <input type="text" 
+               placeholder="Type Something..." 
+               onkeypress="typing()">
+
+        <div id="message" class="message"></div>
+    </div>
+
+    <script>
+        function showClick() {
+            document.getElementById("message").innerText = "Button Clicked ✅";
+        }
+
+        function hoverOn() {
+            document.getElementById("message").innerText = "Mouse Hover Detected 🔥";
+        }
+
+        function hoverOff() {
+            document.getElementById("message").innerText = "";
+        }
+
+        function typing() {
+            document.getElementById("message").innerText = "Key Pressed ⌨️";
+        }
+    </script>
+
+</body>
+</html>
